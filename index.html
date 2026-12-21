@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KiraNiaga MY — Sistem Perakaunan &amp; Kewangan MPERS UMKM (Bayar Sekali RM 99)</title>
+  <meta name="description" content="Urus akaun bisnes lebih kemas &amp; siap laporan MPERS tanpa yuran bulanan. Bayar sekali sahaja RM 99, database 100% milik anda di Google Sheets peribadi." />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-chevron {
+      transition: transform 0.25s ease;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- 1. Sticky Top Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#" class="flex items-center gap-2.5 group" aria-label="KiraNiaga MY">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-700 text-sm font-extrabold tracking-tight text-white shadow-sm transition group-hover:bg-brand-600">
+          KN
+        </span>
+        <span class="text-lg font-extrabold tracking-tight text-slate-900">
+          KiraNiaga <span class="text-brand-700">MY</span>
+        </span>
+      </a>
+
+      <a
+        href="#harga"
+        class="inline-flex items-center gap-1.5 rounded-xl bg-brand-700 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:ring-offset-2"
+      >
+        <span>Dapatkan RM 99</span>
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-white via-brand-50/40 to-slate-50 pt-10 pb-14 sm:pt-14 sm:pb-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <!-- Hero Copy -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1.5 text-xs font-bold text-brand-800 sm:text-sm">
+              <span class="h-2 w-2 rounded-full bg-brand-600"></span>
+              Khas untuk Pemilik Bisnes &amp; UMKM Malaysia
+            </div>
+
+            <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
+              Urus Akaun Bisnes Lebih Kemas &amp; Siap Laporan MPERS — <span class="text-brand-700">Tanpa Yuran Bulanan</span>
+            </h1>
+
+            <p class="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
+              Cukup <strong class="font-bold text-slate-900">bayar sekali sahaja (RM 99)</strong> untuk akses seumur hidup. Semua rekod kewangan disimpan dalam <strong class="font-bold text-slate-900">database 100% milik anda di Google Sheets peribadi</strong> — pantas dibuka dan diurus terus dari telefon pintar mahupun komputer.
+            </p>
+
+            <!-- Quick Highlights -->
+            <ul class="mt-6 grid gap-2.5 text-sm font-medium text-slate-700 sm:grid-cols-2">
+              <li class="flex items-center gap-2">
+                <svg class="h-5 w-5 shrink-0 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                Bayar sekali RM 99 (Tiada bil bulanan)
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="h-5 w-5 shrink-0 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                100% Privasi di Google Sheets sendiri
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="h-5 w-5 shrink-0 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                Laporan MPERS &amp; Invois PDF automatik
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="h-5 w-5 shrink-0 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                Guna di telefon, tablet &amp; komputer
+              </li>
+            </ul>
+
+            <!-- Primary CTA -->
+            <div class="mt-8 flex flex-col items-start gap-3">
+              <a
+                href="https://wa.me/601129373730"
+                data-wa-cta
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 px-7 py-4 text-base font-extrabold text-white shadow-lg shadow-emerald-600/25 transition hover:bg-emerald-500 active:scale-[0.99] sm:w-auto sm:text-lg"
+              >
+                <svg class="h-5 w-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.344-5.141-4.547-.141-.203-1.219-1.625-1.219-3.094 0-1.469.766-2.188 1.047-2.484.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.922 1.016-1.25.219-.328.422-.266.719-.156.297.109 1.875.891 2.188 1.047.313.156.531.234.609.375.078.141.078.813-.172 1.516z" />
+                </svg>
+                <span>Dapatkan Akses Sekarang — RM 99</span>
+              </a>
+
+              <p class="flex items-center gap-1.5 text-xs font-medium text-slate-500 sm:text-sm">
+                <svg class="h-4 w-4 shrink-0 text-brand-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                Pembayaran mudah melalui Touch 'n Go eWallet (TnG) — diuruskan oleh CS kami
+              </p>
+            </div>
+          </div>
+
+          <!-- Visual App Preview Mockup -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200/70">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+                <div class="flex items-center gap-2">
+                  <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-700 text-xs font-extrabold text-white">KN</span>
+                  <div>
+                    <p class="text-xs font-bold text-slate-900">Papan Pemuka KiraNiaga MY</p>
+                    <p class="text-[11px] text-slate-500">Laporan Kewangan MPERS</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                  Google Sheets Sync
+                </span>
+              </div>
+
+              <div class="mt-4 grid grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-brand-50 p-3.5">
+                  <p class="text-[11px] font-semibold text-brand-800">Jualan Bulan Ini</p>
+                  <p class="mt-1 text-lg font-extrabold text-slate-900">RM 24,850</p>
+                  <p class="mt-0.5 text-[11px] font-semibold text-emerald-700">+18.4% berbanding bulan lepas</p>
+                </div>
+                <div class="rounded-2xl bg-slate-50 p-3.5">
+                  <p class="text-[11px] font-semibold text-slate-600">Untung Bersih</p>
+                  <p class="mt-1 text-lg font-extrabold text-brand-700">RM 8,420</p>
+                  <p class="mt-0.5 text-[11px] font-medium text-slate-500">Margin 33.8%</p>
+                </div>
+              </div>
+
+              <div class="mt-3 rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5">
+                <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                  <span>Laporan Automatik Siap</span>
+                  <span class="text-brand-700">MPERS Ready</span>
+                </div>
+                <div class="mt-2.5 space-y-2 text-xs text-slate-600">
+                  <div class="flex items-center justify-between rounded-lg bg-white px-3 py-2 shadow-sm">
+                    <span class="font-medium text-slate-800">Penyata Untung Rugi (P&amp;L)</span>
+                    <span class="font-bold text-emerald-600">Dikemas Kini</span>
+                  </div>
+                  <div class="flex items-center justify-between rounded-lg bg-white px-3 py-2 shadow-sm">
+                    <span class="font-medium text-slate-800">Kunci Kira-Kira &amp; Aliran Tunai</span>
+                    <span class="font-bold text-emerald-600">Dikemas Kini</span>
+                  </div>
+                  <div class="flex items-center justify-between rounded-lg bg-white px-3 py-2 shadow-sm">
+                    <span class="font-medium text-slate-800">Invois PDF &amp; AR Aging</span>
+                    <span class="font-bold text-brand-700">Siap Hantar</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Masalah (Pain Points) Pemilik Bisnes -->
+    <section class="border-t border-slate-200/70 bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Cabaran Pemilik Bisnes</span>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            Masih Pening Urus Rekod Akaun Bisnes Secara Manual?
+          </h2>
+          <p class="mt-3 text-sm text-slate-600 sm:text-base">
+            Ramai usahawan UMKM terpaksa hadapi tiga masalah ini setiap hujung bulan.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <!-- Pain 1 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:border-brand-200 hover:bg-white hover:shadow-md">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">Rekod Jualan &amp; Belanja Berterabur</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Resit terselit merata, rekod jualan dalam nota WhatsApp, dan fail Excel manual mudah tersilap formula atau hilang.
+            </p>
+          </div>
+
+          <!-- Pain 2 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:border-brand-200 hover:bg-white hover:shadow-md">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">Pening Kira Untung Rugi &amp; Tunai</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Jualan nampak banyak tetapi baki tunai hujung bulan tak jelas ke mana. Susah nak tahu bisnes betul-betul untung atau bocor.
+            </p>
+          </div>
+
+          <!-- Pain 3 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:border-brand-200 hover:bg-white hover:shadow-md">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-200/80 text-slate-700">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">Kos Langganan Mahal &amp; Risau Privasi</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Software akaun biasa caj RM 50–RM 100 setiap bulan. Jika berhenti langgan, akses disekat dan data bisnes tersimpan di server pihak ketiga.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Solusi & Ciri Utama KiraNiaga MY -->
+    <section class="border-t border-slate-200/70 bg-slate-50 py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Solusi Lengkap UMKM</span>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            Semua Fungsi Perakaunan Penting Dalam Satu Web App Pantas
+          </h2>
+          <p class="mt-3 text-sm text-slate-600 sm:text-base">
+            Direka khas mengikut keperluan perniagaan Malaysia — mudah difahami oleh pemilik bisnes walaupun tanpa latar belakang perakaunan.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Feature 1 -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 11a1 1 0 011-1h4a1 1 0 011 1v8a1 1 0 01-1 1h-4a1 1 0 01-1-1v-8z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-slate-900">Papan Pemuka Ringkas</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Pantau jualan, perbelanjaan, baki tunai dan prestasi bisnes semasa dalam satu paparan yang bersih dan mudah dibaca.
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-slate-900">Laporan MPERS Automatik</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Jana Penyata Untung Rugi, Kunci Kira-Kira, Aliran Tunai serta Buku Bank &amp; Tunai secara automatik daripada setiap rekod transaksi.
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-slate-900">Invois &amp; Resit PDF + AR Aging</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Keluarkan invois dan resit PDF profesional untuk pelanggan, serta jejak baki bayaran tertunggak menerusi Laporan Penghutang (AR Aging).
+            </p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-slate-900">Sokongan SST Malaysia &amp; Multi-Baris</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Kira cukai SST Malaysia dengan tepat dan rekod perbelanjaan multi-baris dalam satu transaksi tanpa perlu pecahkan resit satu per satu.
+            </p>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-slate-900">Carta Akaun &amp; Baki Awal</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Dilengkapi Carta Akaun tersusun untuk UMKM serta tetapan Baki Awal supaya peralihan akaun bisnes sedia ada berjalan lancar.
+            </p>
+          </div>
+
+          <!-- Feature 6 -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-slate-900">Auto-Sync Multi-Peranti</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+              Rekod transaksi dari telefon semasa di luar, dan terus semak laporan penuh di komputer pejabat — semuanya disegerakkan automatik ke Google Sheets anda.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Cara Ia Berfungsi (3 Langkah Mudah) -->
+    <section class="border-t border-slate-200/70 bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Setup Pantas</span>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            Cara Ia Berfungsi — Hanya 3 Langkah Mudah
+          </h2>
+          <p class="mt-3 text-sm text-slate-600 sm:text-base">
+            Tidak perlu pasang perisian berat. Siap digunakan dalam beberapa minit sahaja.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <!-- Step 1 -->
+          <div class="relative rounded-2xl border border-slate-200 bg-slate-50 p-6">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700 text-base font-extrabold text-white">1</span>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">Buat Fail Google Sheet Kosong &amp; Salin ID</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Cipta satu fail Google Sheets baharu di akaun Google Drive anda sendiri dan salin ID fail tersebut sebagai database peribadi anda.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="relative rounded-2xl border border-slate-200 bg-slate-50 p-6">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700 text-base font-extrabold text-white">2</span>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">Log Masuk ke <span class="text-brand-700">app.kiraniaga.my.id</span></h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Buka aplikasi web di pelayar telefon atau komputer anda, log masuk dan sambungkan ID Google Sheet yang telah disalin.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="relative rounded-2xl border border-slate-200 bg-slate-50 p-6">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700 text-base font-extrabold text-white">3</span>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">Terus Mula Rekod &amp; Lihat Laporan Automatik</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Masukkan rekod jualan, belian atau invois harian — semua laporan kewangan MPERS akan dijana secara automatik.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Seksyen Value Stack & Harga Promo -->
+    <section id="harga" class="border-t border-slate-200/70 bg-gradient-to-b from-brand-900 to-slate-900 py-14 text-white sm:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="inline-flex items-center rounded-full bg-brand-700/50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-100 ring-1 ring-brand-500/40">
+            Tawaran Terhad — Bayar Sekali Sahaja
+          </span>
+          <h2 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">
+            Miliki Sistem KiraNiaga MY Lengkap Hari Ini
+          </h2>
+          <p class="mt-3 text-sm text-slate-300 sm:text-base">
+            Bandingkan nilai sebenar keseluruhan modul &amp; bonus yang anda terima berbanding harga promo hari ini.
+          </p>
+        </div>
+
+        <!-- Value Stack Card -->
+        <div class="mt-10 overflow-hidden rounded-3xl bg-white text-slate-900 shadow-2xl">
+          <div class="divide-y divide-slate-100 px-5 py-2 sm:px-8">
+            <div class="flex items-center justify-between gap-4 py-3.5 text-sm sm:text-base">
+              <div class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="font-semibold text-slate-800">Sistem KiraNiaga MY (Web App — Akses Seumur Hidup)</span>
+              </div>
+              <span class="shrink-0 font-bold text-slate-400 line-through">RM 299</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 py-3.5 text-sm sm:text-base">
+              <div class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="font-semibold text-slate-800">Integrasi Database Google Sheets Peribadi (Privasi 100%)</span>
+              </div>
+              <span class="shrink-0 font-bold text-slate-400 line-through">RM 150</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 py-3.5 text-sm sm:text-base">
+              <div class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="font-semibold text-slate-800">Modul Laporan Kewangan MPERS Lengkap (P&amp;L, Neraca, Aliran Tunai, Buku Bank)</span>
+              </div>
+              <span class="shrink-0 font-bold text-slate-400 line-through">RM 199</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 py-3.5 text-sm sm:text-base">
+              <div class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="font-semibold text-slate-800">Modul Invois, Resit PDF &amp; Laporan Penghutang (AR Aging)</span>
+              </div>
+              <span class="shrink-0 font-bold text-slate-400 line-through">RM 120</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 py-3.5 text-sm sm:text-base">
+              <div class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="font-semibold text-slate-800">Sokongan SST Malaysia &amp; Rekod Belanja Multi-Baris</span>
+              </div>
+              <span class="shrink-0 font-bold text-slate-400 line-through">RM 80</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 py-3.5 text-sm sm:text-base">
+              <div class="flex items-start gap-2.5">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="font-semibold text-slate-800">Carta Akaun, Baki Awal &amp; Auto-Sync Multi-Peranti</span>
+              </div>
+              <span class="shrink-0 font-bold text-slate-400 line-through">RM 99</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 bg-brand-50/50 py-3.5 text-sm sm:text-base">
+              <div class="flex items-start gap-2.5">
+                <span class="mt-0.5 rounded bg-brand-700 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-white">Bonus #1</span>
+                <span class="font-semibold text-slate-800">Panduan Setup Pantas (Step-by-Step)</span>
+              </div>
+              <span class="shrink-0 font-bold text-slate-400 line-through">RM 49</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 bg-brand-50/50 py-3.5 text-sm sm:text-base">
+              <div class="flex items-start gap-2.5">
+                <span class="mt-0.5 rounded bg-brand-700 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-white">Bonus #2</span>
+                <span class="font-semibold text-slate-800">Carta Akaun Asas UMKM Siap Pakai</span>
+              </div>
+              <span class="shrink-0 font-bold text-slate-400 line-through">RM 49</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 bg-brand-50/50 py-3.5 text-sm sm:text-base">
+              <div class="flex items-start gap-2.5">
+                <span class="mt-0.5 rounded bg-brand-700 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-white">Bonus #3</span>
+                <span class="font-semibold text-slate-800">Eksport CSV/PDF &amp; Sandaran JSON</span>
+              </div>
+              <span class="shrink-0 font-bold text-slate-400 line-through">RM 59</span>
+            </div>
+          </div>
+
+          <!-- Total & Promo Price Box -->
+          <div class="border-t border-slate-200 bg-slate-50 px-5 py-7 text-center sm:px-8">
+            <p class="text-sm font-semibold text-slate-600">
+              Jumlah Nilai Keseluruhan: <span class="font-extrabold text-slate-400 line-through">RM 1,104</span>
+            </p>
+            <p class="mt-2 text-sm font-bold uppercase tracking-wider text-brand-700">
+              Harga Promo Hari Ini
+            </p>
+            <div class="mt-1 flex items-baseline justify-center gap-2">
+              <span class="text-5xl font-extrabold tracking-tight text-slate-900 sm:text-6xl">RM 99</span>
+            </div>
+            <p class="mt-1.5 text-sm font-bold text-emerald-700">
+              (Sekali Bayar Sahaja — Tiada Yuran Bulanan)
+            </p>
+
+            <div class="mt-6">
+              <a
+                href="https://wa.me/601129373730"
+                data-wa-cta
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 px-8 py-4 text-base font-extrabold text-white shadow-lg shadow-emerald-600/25 transition hover:bg-emerald-500 active:scale-[0.99] sm:w-auto sm:text-lg"
+              >
+                <svg class="h-5 w-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.344-5.141-4.547-.141-.203-1.219-1.625-1.219-3.094 0-1.469.766-2.188 1.047-2.484.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.922 1.016-1.25.219-.328.422-.266.719-.156.297.109 1.875.891 2.188 1.047.313.156.531.234.609.375.078.141.078.813-.172 1.516z" />
+                </svg>
+                <span>Tempah Sekarang via WhatsApp (RM 99)</span>
+              </a>
+              <p class="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-slate-500">
+                Tekan butang untuk mesej CS kami — pautan/QR bayaran Touch 'n Go eWallet (TnG) akan diberikan terus di WhatsApp.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Soalan Lazim (FAQ — Accordion) -->
+    <section class="border-t border-slate-200/70 bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Soalan Lazim</span>
+          <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            Jawapan Kepada Persoalan Anda
+          </h2>
+        </div>
+
+        <div class="mt-10 space-y-3" id="faq-list">
+          <!-- FAQ 1 -->
+          <div class="faq-item rounded-2xl border border-slate-200 bg-slate-50/60" data-open="true">
+            <button
+              type="button"
+              class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-slate-900 sm:text-base"
+              aria-expanded="true"
+            >
+              <span>Betul ke tiada yuran bulanan?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-brand-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-5 pb-4 text-sm leading-relaxed text-slate-600">
+                Ya, betul. Anda hanya perlu bayar sekali sahaja sebanyak <strong>RM 99</strong> untuk mendapatkan akses seumur hidup ke aplikasi KiraNiaga MY. Tiada caj langganan bulanan atau yuran pembaharuan tahunan.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item rounded-2xl border border-slate-200 bg-slate-50/60" data-open="false">
+            <button
+              type="button"
+              class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-slate-900 sm:text-base"
+              aria-expanded="false"
+            >
+              <span>Adakah data kewangan saya selamat?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-brand-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-5 pb-4 text-sm leading-relaxed text-slate-600">
+                Ya, 100% selamat dan privasi terjamin. Semua data transaksi, invois dan laporan kewangan bisnes anda disimpan terus di dalam <strong>fail Google Sheets milik anda sendiri</strong> (Google Drive peribadi anda), bukan di pelayan pihak ketiga.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item rounded-2xl border border-slate-200 bg-slate-50/60" data-open="false">
+            <button
+              type="button"
+              class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-slate-900 sm:text-base"
+              aria-expanded="false"
+            >
+              <span>Boleh guna di telefon bimbit?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-brand-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-5 pb-4 text-sm leading-relaxed text-slate-600">
+                Boleh. KiraNiaga MY dibina berasaskan Web App yang mesra peranti mudah alih. Anda boleh buka terus melalui pelayar telefon pintar, tablet, atau komputer riba dengan auto-sync merentas semua peranti.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item rounded-2xl border border-slate-200 bg-slate-50/60" data-open="false">
+            <button
+              type="button"
+              class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-slate-900 sm:text-base"
+              aria-expanded="false"
+            >
+              <span>Macam mana cara bayar &amp; terima akses?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-brand-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-5 pb-4 text-sm leading-relaxed text-slate-600">
+                Tekan mana-mana butang WhatsApp di halaman ini untuk berhubung dengan CS kami. Pautan atau QR pembayaran <strong>Touch 'n Go eWallet (TnG)</strong> akan diberikan di WhatsApp. Sebaik sahaja bayaran disahkan, akses penuh serta panduan setup pantas akan dihantar terus kepada anda.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CTA Penutup -->
+    <section class="border-t border-slate-200 bg-brand-50 py-14 sm:py-16">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          Sedia Urus Akaun Bisnes Dengan Lebih Teratur?
+        </h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm text-slate-600 sm:text-base">
+          Jangan tunggu sehingga hujung bulan baru pening mencari resit. Dapatkan KiraNiaga MY hari ini pada harga promo <strong>RM 99 sekali bayar</strong> dan kawal penuh data kewangan anda di Google Sheets.
+        </p>
+        <div class="mt-7">
+          <a
+            href="https://wa.me/601129373730"
+            data-wa-cta
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 px-8 py-4 text-base font-extrabold text-white shadow-lg shadow-emerald-600/25 transition hover:bg-emerald-500 active:scale-[0.99] sm:w-auto sm:text-lg"
+          >
+            <svg class="h-5 w-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.344-5.141-4.547-.141-.203-1.219-1.625-1.219-3.094 0-1.469.766-2.188 1.047-2.484.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.922 1.016-1.25.219-.328.422-.266.719-.156.297.109 1.875.891 2.188 1.047.313.156.531.234.609.375.078.141.078.813-.172 1.516z" />
+            </svg>
+            <span>Mesej CS di WhatsApp Sekarang (RM 99)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-6">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-center text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+      <p class="font-semibold text-slate-700">&copy; 2026 KiraNiaga MY. Hak Cipta Terpelihara.</p>
+      <p>Sistem Perakaunan &amp; Kewangan MPERS UMKM Berasaskan Google Sheets Peribadi</p>
+    </div>
+  </footer>
+
+  <!-- 9. Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/601129373730"
+    data-wa-cta
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Tempah KiraNiaga MY via WhatsApp"
+    class="fixed right-4 bottom-4 z-50 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-xl shadow-emerald-600/30 transition hover:bg-emerald-500 active:scale-95 sm:right-6 sm:bottom-6"
+  >
+    <svg class="h-5 w-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.344-5.141-4.547-.141-.203-1.219-1.625-1.219-3.094 0-1.469.766-2.188 1.047-2.484.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.922 1.016-1.25.219-.328.422-.266.719-.156.297.109 1.875.891 2.188 1.047.313.156.531.234.609.375.078.141.078.813-.172 1.516z" />
+    </svg>
+    <span class="hidden sm:inline">WhatsApp CS</span>
+  </a>
+
+  <!-- Vanilla JavaScript: Dynamic WhatsApp CTA (?ref=...) & FAQ Accordion -->
+  <script>
+    (function () {
+      // 1. Dynamic WhatsApp link with optional ?ref= tracking code
+      var WA_NUMBER = '601129373730';
+      var baseMessage = "Salam admin, saya berminat nak dapatkan akses KiraNiaga MY (Promo RM 99 - sekali bayar). Boleh kongsikan maklumat pembayaran Touch 'n Go eWallet (TnG)?";
+
+      var params = new URLSearchParams(window.location.search);
+      var refCode = (params.get('ref') || '').trim();
+      var fullMessage = refCode ? baseMessage + ' (' + refCode + ')' : baseMessage;
+      var waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(fullMessage);
+
+      var waLinks = document.querySelectorAll('[data-wa-cta]');
+      for (var i = 0; i < waLinks.length; i++) {
+        waLinks[i].setAttribute('href', waUrl);
+      }
+
+      // 2. Accessible FAQ Accordion
+      var faqItems = document.querySelectorAll('.faq-item');
+      for (var j = 0; j < faqItems.length; j++) {
+        (function (item) {
+          var btn = item.querySelector('.faq-toggle');
+          if (!btn) return;
+          btn.addEventListener('click', function () {
+            var isOpen = item.getAttribute('data-open') === 'true';
+            item.setAttribute('data-open', isOpen ? 'false' : 'true');
+            btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          });
+        })(faqItems[j]);
+      }
+    })();
+  </script>
+</body>
+</html>
