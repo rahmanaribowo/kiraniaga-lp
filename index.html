@@ -330,7 +330,7 @@
       document.querySelectorAll('[data-wa-cta]').forEach(function (a) {
         a.setAttribute('href', waUrl);
         a.addEventListener('click', function () {
-          if (typeof fbq === 'function') fbq('track', 'Lead', { test_event_code: 'TEST27018' });
+          if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', { test_event_code: 'TEST27018' });
         });
       });
 
